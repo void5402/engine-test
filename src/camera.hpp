@@ -18,9 +18,10 @@ private:
   SDL_FPoint displayconvert(Vec3);
 public:
   Vec3 pos{0,0,0};
-  float yaw,pitch,roll;
+  float yaw{25},pitch{25},roll{0};
   float fov = 90.0;
   int screenw , screenh;
   void update(std::vector<Object> *);
+  bool events();
   display();
 };
