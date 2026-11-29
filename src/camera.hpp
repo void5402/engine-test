@@ -2,6 +2,7 @@
 
 #include "objects.hpp"
 #include <SDL3/SDL.h>
+#include <cmath>
 
 struct triangle {
   Vec3 a, b, c;
@@ -19,7 +20,7 @@ private:
 public:
   Vec3 pos{0,0,0};
   float yaw{25},pitch{25},roll{0};
-  float fov = 90.0;
+  float fov = M_PI / 2;
   int screenw , screenh;
   void update(std::vector<Object> *);
   bool events();

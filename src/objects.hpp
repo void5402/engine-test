@@ -4,7 +4,7 @@
 
 struct Vec3 {
   float x, y, z = 0;
-  Vec3 operator-(Vec3 b){
+  Vec3 operator-(const Vec3 &b){
     return {x-b.x,y-b.y,z-b.z};
   }
 };

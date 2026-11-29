@@ -1,5 +1,4 @@
 #include "camera.hpp"
-#include <cmath>
 
 display::display() {
   SDL_Init(SDL_INIT_VIDEO);
@@ -25,6 +24,7 @@ SDL_FPoint display::displayconvert(Vec3 c) {
   float y2 = y1 * cos(pitch) - z1 * sin(pitch);
   float z2 = y1 * sin(pitch) + z1 * cos(pitch);
   // there is no roll in ba sing se
+  if (z2<=0.001f) return {-1-1};
   float sdx = (x2 / z2) * (static_cast<float>(screenw) / 2) / tan(fov / 2);
   float sdy = (y2 / z2) * (static_cast<float>(screenh) / 2) / tan(fov / 2);
   return {static_cast<float>(screenw) / 2 + sdx,
@@ -41,7 +41,7 @@ void display::update(std::vector<Object> *m) {
   static std::vector<Vec3> tmp;
   static triangle t1;
   SDL_Vertex t2;
-  t2.color = {1, 1, 1, 1};
+
   int total = 0;
   // for all object
   for (Object &i : *m) {
@@ -58,7 +58,17 @@ void display::update(std::vector<Object> *m) {
           // add all
           ++total;
           t2.position = displayconvert(tmp[coords[j][k]]);
-
+          switch (k % 3) {
+          case (0):
+            t2.color = {1, 0, 0, 1};
+            break;
+          case (1):
+            t2.color = {0, 1, 0, 1};
+            break;
+          case (2):
+            t2.color = {0, 0, 1, 1};
+            break;
+          }
           fi.emplace_back(t2);
         }
       }
@@ -69,7 +79,6 @@ void display::update(std::vector<Object> *m) {
   SDL_RenderClear(ren);
   SDL_RenderGeometry(ren, NULL, fi.data(), total, NULL, 0);
   SDL_RenderPresent(ren);
-
 }
 
 bool display::events() {
@@ -77,14 +86,32 @@ bool display::events() {
   while (SDL_PollEvent(&test)) {
     switch (test.type) {
     case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
-        return 1;
-    case SDL_EVENT_MOUSE_MOTION:
-      yaw = test.motion.x/100;
-      pitch = test.motion.y/100;
-      break;
+      return 1;
+    // case SDL_EVENT_MOUSE_MOTION:
+    //   yaw = test.motion.x/100;
+    //   pitch = test.motion.y/100;
+    //   break;
     case SDL_EVENT_KEY_DOWN:
       if (test.key.key == SDLK_Q) {
         return 1;
+      }
+      switch (test.key.key) {
+      case (SDLK_D):
+        yaw+=0.1;
+        break;
+      case (SDLK_A):
+        yaw-=0.1;
+        break;
+      case (SDLK_W):
+        pitch+=0.1;
+        break;
+      case (SDLK_S):
+        pitch-=0.1;
+        break;
+      case (SDLK_E):
+        pos.z++;
+      case(SDLK_Q):
+        pos.z--;
       }
     }
   }
