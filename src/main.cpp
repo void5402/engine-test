@@ -6,7 +6,7 @@
 int main(int, char **) {
   std::cout << "Program started!\n";
   std::vector<Object> allobjects;
-  allobjects.emplace_back(Object(15, 5, 5, 5, 5, 5));
+  allobjects.emplace_back(Object(15, 15, 15, 5, 5, 5));
   display camera;
   while (true) {
     camera.update(&allobjects);

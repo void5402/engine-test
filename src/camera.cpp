@@ -18,15 +18,17 @@ SDL_FPoint display::displayconvert(Vec3 c) {
   // yaw
   float x1 = tpos.x * cos(yaw) - tpos.z * sin(yaw);
   float y1 = tpos.y;
-  float z1 = tpos.x * cos(yaw) + tpos.z * sin(yaw);
+  float z1 = tpos.x * sin(yaw) + tpos.z * cos(yaw);
   // pitch
   float x2 = x1;
   float y2 = y1 * cos(pitch) - z1 * sin(pitch);
   float z2 = y1 * sin(pitch) + z1 * cos(pitch);
   // there is no roll in ba sing se
-  if (z2<=0.001f) return {-1-1};
-  float sdx = (x2 / z2) * (static_cast<float>(screenw) / 2) / tan(fov / 2);
-  float sdy = (y2 / z2) * (static_cast<float>(screenh) / 2) / tan(fov / 2);
+  if (z2 <= 0.001f)
+    return {-1, -1};
+  float focal = (static_cast<float>(screenh) / 2) / tan(fov / 2);
+  float sdx = (x2 / z2) * focal;
+  float sdy = (y2 / z2) * focal;
   return {static_cast<float>(screenw) / 2 + sdx,
           static_cast<float>(screenh) / 2 - sdy};
 }
@@ -87,31 +89,25 @@ bool display::events() {
     switch (test.type) {
     case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
       return 1;
-    // case SDL_EVENT_MOUSE_MOTION:
-    //   yaw = test.motion.x/100;
-    //   pitch = test.motion.y/100;
-    //   break;
+    case SDL_EVENT_MOUSE_MOTION:
+      yaw = (test.motion.x * 2 / screenw - 1) * M_PI/2;
+      pitch = -(test.motion.y * 2 / screenh - 1) * M_PI/2;
+      break;
     case SDL_EVENT_KEY_DOWN:
-      if (test.key.key == SDLK_Q) {
+      if (test.key.key == SDLK_ESCAPE) {
         return 1;
       }
       switch (test.key.key) {
-      case (SDLK_D):
-        yaw+=0.1;
-        break;
-      case (SDLK_A):
-        yaw-=0.1;
-        break;
-      case (SDLK_W):
-        pitch+=0.1;
-        break;
-      case (SDLK_S):
-        pitch-=0.1;
+      case (SDLK_M):
+        SDL_WarpMouseInWindow(win, static_cast<float>(screenw) / 2,
+                              static_cast<float>(screenh) / 2);
         break;
       case (SDLK_E):
         pos.z++;
-      case(SDLK_Q):
+        break;
+      case (SDLK_Q):
         pos.z--;
+        break;
       }
     }
   }

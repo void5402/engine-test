@@ -19,7 +19,7 @@ private:
   SDL_FPoint displayconvert(Vec3);
 public:
   Vec3 pos{0,0,0};
-  float yaw{25},pitch{25},roll{0};
+  float yaw{0},pitch{0},roll{0};
   float fov = M_PI / 2;
   int screenw , screenh;
   void update(std::vector<Object> *);
