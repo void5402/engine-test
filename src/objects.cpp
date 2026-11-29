@@ -1,9 +1,9 @@
 #include "objects.hpp"
 
-std::vector<overtex> Object::getcords() {
-  std::vector<overtex> ret;
+std::vector<Vec3> Object::getcords() {
+  std::vector<Vec3> ret;
   for (int i = 0; i < 8; ++i) {
-    overtex temp{x, y, z};
+    Vec3 temp{x, y, z};
     if (i & 1)
       temp.x += lx;
     if (i & 2)

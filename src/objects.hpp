@@ -2,8 +2,11 @@
 #include <vector>
 // idea-1: using allocated buffers for data transportation
 
-struct overtex {
+struct Vec3 {
   float x, y, z = 0;
+  Vec3 operator-(Vec3 b){
+    return {x-b.x,y-b.y,z-b.z};
+  }
 };
 
 class Object {
@@ -15,7 +18,7 @@ public:
   float lx, ly, lz = 0;
 
   // returns all the 8 vertexes
-  std::vector<overtex> getcords();
+  std::vector<Vec3> getcords();
   // misc
   Object();
   Object(float x, float y, float z, float lx, float ly, float lz)

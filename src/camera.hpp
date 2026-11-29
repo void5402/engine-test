@@ -3,13 +3,24 @@
 #include "objects.hpp"
 #include <SDL3/SDL.h>
 
-class Camera {
+struct triangle {
+  Vec3 a, b, c;
+};
+struct Vec2 {
+    float x,y;
+};
+
+class display {
 private:
-    SDL_Window * win = nullptr;
-    SDL_Renderer * ren = nullptr;
+  SDL_Window *win = nullptr;
+  SDL_Renderer *ren = nullptr;
+  bool issomewhatvisible(Vec3 a, Vec3 b, Vec3 c);
+  SDL_FPoint displayconvert(Vec3);
 public:
-  float x, y, z = 0;
-  float yaw, pitch = 0;
-  void render(std::vector<Object> &m);
-  Camera();
+  Vec3 pos{0,0,0};
+  float yaw,pitch,roll;
+  float fov = 90.0;
+  int screenw , screenh;
+  void update(std::vector<Object> *);
+  display();
 };
