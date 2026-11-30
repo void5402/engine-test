@@ -2,7 +2,8 @@
 
 #include "objects.hpp"
 #include <SDL3/SDL.h>
-#include <cmath>
+
+#define M_PI 3.14159265358979323846
 
 struct triangle {
   Vec3 a, b, c;
@@ -17,6 +18,7 @@ private:
   SDL_Renderer *ren = nullptr;
   bool issomewhatvisible(Vec3 a, Vec3 b, Vec3 c);
   SDL_FPoint displayconvert(Vec3);
+  SDL_Texture * sus = nullptr;
 public:
   Vec3 pos{0,0,0};
   float yaw{0},pitch{0},roll{0};

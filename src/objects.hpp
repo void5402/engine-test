@@ -7,6 +7,15 @@ struct Vec3 {
   Vec3 operator-(const Vec3 &b){
     return {x-b.x,y-b.y,z-b.z};
   }
+  Vec3 operator+(const Vec3 &b){
+    return {x+b.x,y+b.y,z+b.z};
+  }
+  Vec3 operator/(const float &d){
+    return {x/d,y/d,z/d};
+  }
+  float operator*(const Vec3 &b){
+    return (x*b.x) + (y*b.y) + (z*b.z);
+  }
 };
 
 class Object {
