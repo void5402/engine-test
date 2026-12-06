@@ -21,7 +21,7 @@ bool display::issomewhatvisible(Vec3 a, Vec3 b, Vec3 c) {
   Vec3 n = {(ab.y * ac.z) - (ab.z * ac.y), -(ab.x * ac.z) + (ab.z * ac.x),
             (ab.x * ac.y) - (ab.y * ac.x)};
   Vec3 v = pos - ((a + b + c) / 3.f);
-  return 0 < v * n;
+  return 0 > v * n;
 };
 
 SDL_FPoint display::displayconvert(Vec3 c) {
@@ -35,8 +35,8 @@ SDL_FPoint display::displayconvert(Vec3 c) {
   float y2 = y1 * cos(pitch) - z1 * sin(pitch);
   float z2 = y1 * sin(pitch) + z1 * cos(pitch);
   // there is no roll in ba sing se
-  if (z2 <= 0.001f)
-    return {-1, -1};
+//   if (z2 <= 0.001f)
+//     return {-1, -1};
   float focal = (static_cast<float>(screenh) / 2) / tan(fov / 2);
   float sdx = (x2 / z2) * focal;
   float sdy = (y2 / z2) * focal;
@@ -91,7 +91,7 @@ void display::update(std::vector<Object> *m) {
     }
   }
 
-  SDL_SetRenderDrawColor(ren, 0, 0, 0, 0);
+  SDL_SetRenderDrawColor(ren, 0, 50, 0, 0);
   SDL_RenderClear(ren);
   SDL_RenderGeometry(ren, sus, fi.data(), total, NULL, 0);
   SDL_RenderPresent(ren);
@@ -118,6 +118,18 @@ bool display::events() {
         break;
       case (SDLK_E):
         pos.z++;
+        break;
+      case (SDLK_A):
+        pos.y--;
+        break;
+      case (SDLK_D):
+        pos.y++;
+        break;
+      case (SDLK_W):
+        pos.x++;
+        break;
+      case (SDLK_S):
+        pos.x--;
         break;
       case (SDLK_Q):
         pos.z--;
