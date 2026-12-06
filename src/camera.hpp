@@ -17,7 +17,7 @@ private:
   SDL_Window *win = nullptr;
   SDL_Renderer *ren = nullptr;
   bool issomewhatvisible(Vec3 a, Vec3 b, Vec3 c);
-  SDL_FPoint displayconvert(Vec3);
+  Vec3 displayconvert(Vec3);
   SDL_Texture * sus = nullptr;
 public:
   Vec3 pos{0,0,0};
